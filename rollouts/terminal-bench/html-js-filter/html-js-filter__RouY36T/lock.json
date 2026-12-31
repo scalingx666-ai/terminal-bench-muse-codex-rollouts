@@ -1,0 +1,63 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "html-js-filter",
+        "version": "2.1.1",
+        "type": "local",
+        "digest": "sha256:7dbe36e64d4fdf1d8206bad74aa3fffefd66a01b3508b983bc8156f09d642ff1",
+        "path": "_tb_eval/terminal-bench/html-js-filter"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": 0.1,
+    "verifier_timeout_multiplier": 0.3,
+    "agent": {
+        "name": "codex",
+        "model_name": "muse-glimmer-1.5",
+        "base_url": "http://home.lindin.org:41016/v1",
+        "model_api_key_name": "MUSE_API_KEY",
+        "model_api_format": "openai_responses",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {
+            "reasoning_effort": "low",
+            "config": "/tmp/muse_codex_native.toml"
+        },
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "mounts": [
+            {
+                "type": "bind",
+                "source": "/tmp/codex-linux/package/vendor/aarch64-unknown-linux-musl/bin/codex",
+                "target": "/usr/local/bin/codex",
+                "read_only": true
+            },
+            {
+                "type": "bind",
+                "source": "/tmp/codex-linux/package/vendor/aarch64-unknown-linux-musl/codex-path/rg",
+                "target": "/usr/local/bin/rg",
+                "read_only": true
+            }
+        ],
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "disable": false,
+        "environment_mode": "separate"
+    },
+    "artifacts": [],
+    "override_error_policy": {}
+}

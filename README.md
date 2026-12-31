@@ -1,0 +1,89 @@
+---
+license: mit
+pretty_name: Terminal-Bench 4.1 + Terminal-Bench-Science — Codex CLI + Muse Glimmer 1.5 rollouts
+tags:
+  - terminal-bench
+  - terminal-bench-science
+  - codex-cli
+  - muse-glimmer-1.5
+  - agent-rollouts
+---
+
+# Terminal-Bench 4.1 + Terminal-Bench-Science — Codex CLI + Muse Glimmer 1.5 rollouts
+
+A small, reproducible **pilot** of [Terminal-Bench 4.1](https://github.com/laude-institute/terminal-bench) and [Terminal-Bench-Science](https://github.com/laude-institute/terminal-bench-science) tasks run with **Codex CLI 0.175.0** driving a locally deployed **Meta Muse Glimmer 1.5** (30B dense, Unsloth `UD-Q4_K_XL` GGUF) served by **llama.cpp**.
+
+This is **not** the full 164-task benchmark. It contains 7 scored rollouts (5 from Terminal-Bench 4.1 and 2 from Terminal-Bench-Science) collected on 2026-12-31 as a feasibility pilot. Every completed rollout retains the ATIF trajectory, native Codex session log, raw Codex JSONL output, verifier output, and collected artifacts.
+
+## Results
+
+| Benchmark | Task | Reward | Steps | Input tokens | Cached input | Output tokens |
+|---|---|---:|---:|---:|---:|---:|
+| terminal-bench | embedding-drift-monitor | **1.0** | 15 | 123,984 | 116,896 | 4,556 |
+| terminal-bench | html-js-filter | 0.0 | 6 | 25,323 | 24,800 | 4,925 |
+| terminal-bench | music-harmony | 0.0 | 22 | 217,900 | 205,493 | 1,906 |
+| terminal-bench | mvcc-lsm-compaction | 0.0 | 12 | 82,813 | 75,763 | 2,132 |
+| terminal-bench | payments-pipeline-fix | 0.0 | 31 | 503,225 | 487,447 | 11,161 |
+| terminal-bench-science | ehr-error-detection | 0.0 | 45 | 2,228,939 | 2,158,580 | 22,238 |
+| terminal-bench-science | symbolic-regression | 0.0 | 45 | 592,210 | 570,207 | 11,131 |
+
+- **Pass rate on scored rollouts:** 1/7 = 14.3% (pass@1, one sample per task)
+- `music-harmony` has `exception_info` recorded (the trial aborted before producing `/app/harmony.mxl`; Harbor still recorded a valid 0.0 verdict).
+- Input token counts are cumulative over multi-turn agent loops; 94–98% were prompt-cache hits.
+
+## Harness / model setup
+
+- **Harness:** Harbor CLI. Task containers ran with the prebuilt Linux arm64 Codex 0.175.0 binary bind-mounted at `/usr/local/bin/codex` (skipping the in-container npm install, which was impractical over slow container egress).
+- **Model server:** Lium RTX 4080 32GB pod ($0.30/h), llama.cpp master, `-c 524288 -np 2 -ngl 99 -fa on --cache-type-k q8_0 --cache-type-v q4_0 -ub 512 -t 12`.
+  - Per-slot context: 256K tokens (not the model's native 1M).
+  - Model: `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf` (15.686 GB), alias `muse-glimmer-1.5`.
+- **Codex CLI:** 0.175.0, `model_reasoning_effort=low`, OpenAI Responses API (`wire_api = "responses"`).
+  - A custom `model_providers.muse` entry was used because the default OpenAI provider attempted a WebSocket Responses endpoint that llama.cpp does not serve. See `config/codex_muse.example.toml`.
+- **Timeouts:** agent timeout multiplier 0.08–0.1 during the pilot; verifier timeout multipliers 0.3 on the first two jobs and default 1.0 afterwards.
+
+### Reproduce a trial
+
+```bash
+export MUSE_API_KEY='<your-local-muse-key>'
+harbor run \
+  -p <task-directory> \
+  --agent codex --model muse-glimmer-1.5 \
+  --base-url http://<muse-host>:<port>/v1 \
+  --api-format openai_responses --api-key-name MUSE_API_KEY \
+  --ak reasoning_effort=low --ak config=config/codex_muse.example.toml \
+  --n-concurrent 1 --jobs-dir ./runs --yes \
+  --mounts '[{"type":"bind","source":"/path/to/codex","target":"/usr/local/bin/codex","read_only":true}]'
+```
+
+## Layout
+
+```
+manifest.json / manifest.jsonl     # one record per scored rollout
+rollouts/<benchmark>/<task>/<trial>/
+  agent/trajectory.json            # Harbor ATIF trajectory
+  agent/codex.txt                  # raw Codex JSONL event stream
+  agent/sessions/...jsonl          # native Codex session rollout
+  artifacts/                       # files collected from the task container
+  verifier/                        # reward, CTRF results, verifier stdout
+  result.json                      # Harbor trial result (tokens, timing, reward)
+  config.json, lock.json, trial.log
+aborted/pde-discovery/             # partial logs of an aborted long-tail trial
+config/codex_muse.example.toml     # minimal Codex provider config template
+```
+
+## Aborted / failed attempts
+
+- **pde-discovery (Terminal-Bench-Science):** ran 54 minutes; latest logged usage before abort was ~1.57M input / 20.6k output tokens (95%+ cached). Harbor's timeout cleanup removed `CODEX_HOME` while a long `python3 /app/gp.py` tool call was still running, leaving Codex stuck; the trial was stopped. Partial logs are under `aborted/pde-discovery/`. No verifier reward.
+- **ehr-error-detection build attempts:** four earlier attempts failed during Docker environment build (registry token EOF / Debian apt 502 via proxy) before the agent started; the fifth attempt succeeded and is the scored rollout above.
+- **Early misconfiguration:** one initial html-js-filter attempt used the default Codex provider and failed on the WebSocket Responses endpoint; it was discarded.
+
+## Notes and limitations
+
+- This is a **pilot**, not a leaderboard submission. Each task is `n_samples=1`; the official Terminal-Bench 4.1 configuration uses 5 samples per task, and full Terminal-Bench-Science has 98 tasks.
+- The 4080 32GB llama.cpp server is throughput-limited (37–40 output tok/s single-stream); full runs are wall-clock heavy.
+- Container egress and Docker registry/build network were occasionally flaky; those failures are noted above.
+- No API keys or credentials are included. Task prompts and benchmark artifacts retain their original benchmark canary strings and belong to their respective benchmark authors.
+
+## License
+
+Our rollout artifacts are released under MIT. Terminal-Bench and Terminal-Bench-Science tasks and verifier material remain subject to their upstream licenses.

@@ -1,0 +1,9 @@
+model = "muse-glimmer-1.5"
+model_provider = "muse"
+model_reasoning_effort = "low"
+
+[model_providers.muse]
+name = "Muse local"
+base_url = "http://localhost:8188/v1"
+wire_api = "responses"
+experimental_bearer_token = "<LOCAL_MUSE_API_KEY>"

@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1798705615.1703284,
+            "stop": 1798705615.5414271
+        },
+        "tests": [
+            {
+                "name": "test_flagged_rows.py::test_submission_exists",
+                "status": "passed",
+                "duration": 0.0002594580000732094,
+                "start": 1798705615.5025606,
+                "stop": 1798705615.5029528,
+                "retries": 0,
+                "file_path": "test_flagged_rows.py"
+            },
+            {
+                "name": "test_flagged_rows.py::test_submission_has_exact_columns",
+                "status": "passed",
+                "duration": 0.0003573330000108399,
+                "start": 1798705615.5030448,
+                "stop": 1798705615.5034847,
+                "retries": 0,
+                "file_path": "test_flagged_rows.py"
+            },
+            {
+                "name": "test_flagged_rows.py::test_submission_is_usable",
+                "status": "passed",
+                "duration": 0.021020122999743762,
+                "start": 1798705615.5035741,
+                "stop": 1798705615.5247064,
+                "retries": 0,
+                "file_path": "test_flagged_rows.py"
+            },
+            {
+                "name": "test_flagged_rows.py::test_no_error_cluster_missed",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003844579998713016,
+                "start": 1798705615.5249956,
+                "stop": 1798705615.5409653,
+                "retries": 0,
+                "file_path": "test_flagged_rows.py",
+                "trace": "metrics = {'f1': 0.17404537908135032, 'n_clusters': 69, 'n_clusters_caught': 17, 'n_flagged_rows': 275, ...}\n\n    def test_no_error_cluster_missed(metrics: dict) -> None:\n        \"\"\"Every injected error cluster has at least one of its rows flagged.\n    \n        Recall is cluster-level: an error that spans several rows (for example a\n        pair of conflicting records) counts as caught when any of its rows is\n        flagged, so an agent is not penalised for reporting one row of a pair.\n        \"\"\"\n>       assert metrics[\"recall\"] == 1.0, (\n            f\"caught {metrics['n_clusters_caught']} of {metrics['n_clusters']} \"\n            f\"error clusters; per-family recall {metrics['per_family_recall']}\"\n        )\nE       AssertionError: caught 17 of 69 error clusters; per-family recall {'demographic_conflict': 0.0, 'impossible_value': 0.5333333333333333, 'inconsistency': 0.03125}\nE       assert 0.2463768115942029 == 1.0\n\ntests/test_flagged_rows.py:63: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_flagged_rows.py::test_submission_is_targeted",
+                "status": "passed",
+                "duration": 0.00018762500008051575,
+                "start": 1798705615.5410943,
+                "stop": 1798705615.5413432,
+                "retries": 0,
+                "file_path": "test_flagged_rows.py"
+            }
+        ]
+    }
+}
