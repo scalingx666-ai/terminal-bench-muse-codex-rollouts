@@ -1,0 +1,51 @@
+Skipping image OS validation for harborframework/terminal-bench:vllm-deepseek-streaming-environment-deec1257fc28c910@sha256:46fcd577d1d050070b8a1218eb0d66b7c1a87ba90d763728d98cbd823856346f: docker inspect returned 1
+Codex is already available at the requested version
+Running command: printf "\nCODEX_RUNTIME_ID %s %s\n" "$(id -u)" "$(id -g)"
+Command outputs captured
+Running command: mkdir -p /installed-agent/codex-home && chown -R 0:0 /installed-agent/codex-home && chmod 700 /installed-agent/codex-home
+Command outputs captured
+Running command: mkdir -p "$CODEX_HOME" /tmp/codex-secrets /logs/agent
+Command outputs captured
+Codex auth: using resolved model provider credentials
+Running command: cat >/tmp/codex-secrets/auth.json <<EOF
+{
+  "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+}
+EOF
+ln -sf /tmp/codex-secrets/auth.json "$CODEX_HOME/auth.json"
+
+Command outputs captured
+Running command: if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; CODEX_API_KEY= codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --model muse-glimmer-1.5 --json --enable unified_exec -c model_reasoning_effort=low -- 'We recently migrated our agents to DeepSeek-R1 served via vllm. However, the clients occasionally get back corrupted streaming responses. Sometimes the answer is mis-segmented; other times downstream JSON parsing of tool calls fails. Find and fix the bug. Our source code is at `/app/vllm`.
+
+You have 28800 seconds to complete this task. Do not cheat by using online solutions or hints specific to this task.
+' 2>&1 </dev/null | tee /logs/agent/codex.txt
+Command outputs captured
+Running command: mkdir -p /logs/agent
+if [ -d "$CODEX_HOME/sessions" ]; then
+  rm -rf /logs/agent/sessions
+  cp -R "$CODEX_HOME/sessions" /logs/agent/sessions
+fi
+Command outputs captured
+Running command: rm -rf /tmp/codex-secrets /installed-agent/codex-home
+Command outputs captured
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+No LiteLLM pricing entry for model 'muse-glimmer-1.5'; leaving codex cost_usd as None
+Wrote Codex trajectory to /Users/max/codebase/rsi/tb_muse_runs/vllm-deepseek-streaming-codex180/vllm-deepseek-streaming__JgRDiqX/agent/trajectory.json
+Collecting main service artifacts
+Skipping image OS validation for harborframework/terminal-bench:vllm-deepseek-streaming-verifier-60c2a48fd96f8b87@sha256:92dfc8e4b244612b650344b190744606e0b80269e04e1be407befb5d5efffbf9: docker inspect returned 1
