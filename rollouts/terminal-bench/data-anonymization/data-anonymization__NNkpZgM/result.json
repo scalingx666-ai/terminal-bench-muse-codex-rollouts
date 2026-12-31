@@ -1,0 +1,150 @@
+{
+    "schema_version": 1,
+    "id": "0538a1c4-97b5-4f58-8821-7e545ace4aec",
+    "task_name": "terminal-bench/data-anonymization",
+    "trial_name": "data-anonymization__NNkpZgM",
+    "trial_uri": "file:///Users/max/codebase/rsi/tb_muse_runs/data-anonymization-codex180-r2/data-anonymization__NNkpZgM",
+    "task_id": {
+        "path": "_tb_eval/terminal-bench/data-anonymization"
+    },
+    "source": null,
+    "task_checksum": "746ad9db481e86b7bf3abdf3d54d16b29e9c265846f9f506ae110b0219641c56",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "_tb_eval/terminal-bench/data-anonymization",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "data-anonymization__NNkpZgM",
+        "trials_dir": "/Users/max/codebase/rsi/tb_muse_runs/data-anonymization-codex180-r2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.08,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "codex",
+            "import_path": null,
+            "model_name": "muse-glimmer-1.5",
+            "base_url": "http://home.lindin.org:41016/v1",
+            "model_api_key_name": "MUSE_API_KEY",
+            "model_api_format": "openai_responses",
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "reasoning_effort": "low",
+                "config": "/tmp/muse_codex_native.toml"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": [
+                {
+                    "type": "bind",
+                    "source": "/tmp/codex-linux-0.180.0/package/vendor/aarch64-unknown-linux-musl/bin/codex",
+                    "target": "/usr/local/bin/codex",
+                    "read_only": true
+                },
+                {
+                    "type": "bind",
+                    "source": "/tmp/codex-linux-0.180.0/package/vendor/aarch64-unknown-linux-musl/codex-path/rg",
+                    "target": "/usr/local/bin/rg",
+                    "read_only": true
+                }
+            ],
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "4e8434ce-004e-4c59-87ed-aa8d39d0aab3",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "codex",
+        "version": "0.180.0",
+        "model_info": {
+            "name": "muse-glimmer-1.5",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 491250,
+        "n_cache_tokens": 470144,
+        "n_output_tokens": 9843,
+        "cost_usd": null,
+        "model_usage": {
+            "muse-glimmer-1.5": {
+                "n_input_tokens": 491250,
+                "n_cache_tokens": 470144,
+                "n_output_tokens": 9843,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-31T09:52:29.304881Z",
+    "finished_at": "2026-12-31T10:05:43.075634Z",
+    "environment_setup": {
+        "started_at": "2026-12-31T09:52:29.332864Z",
+        "finished_at": "2026-12-31T09:52:39.592443Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-31T09:52:39.592583Z",
+        "finished_at": "2026-12-31T09:52:39.848840Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-31T09:52:39.849753Z",
+        "finished_at": "2026-12-31T10:05:08.115667Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-31T10:05:12.447582Z",
+        "finished_at": "2026-12-31T10:05:43.075598Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}
